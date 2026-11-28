@@ -31,3 +31,23 @@ library(tidyverse)
 
 #### Load data from PHS Open Data
 WeeklyAE <- get_resource(res_id = "a5f7ca94-c810-41b5-a7c9-25c18d43e5a4") 
+Monthly_AE_Demographics <- get_resource(res_id = "6abbf8e4-e4e0-4a56-a7b9-f7c7b4171ff3")
+Monthly_AE_Referral <- get_resource(res_id = "235407ca-1676-472e-9e4d-6e7230934a95")
+Monthly_AE_Discharge <- get_resource(res_id = "c4622324-f59c-4011-a67b-83b59c59ca94")
+Monthly_AE_When <- get_resource(res_id = "022c3b27-6a58-48dc-8038-8f1f93bb0e78")
+AE_Sites <- get_resource(res_id = "1a4e3f48-3d9b-4769-80e9-3ef6d27852fe")
+Healthboard_Lookup <- get_resource(res_id = "652ff726-e676-4a20-abda-435b98dd7bdc")
+
+
+##### Cleaning up lookup files
+
+Healthboard_Lookup <- Healthboard_Lookup %>% 
+  filter(is.na(HBDateArchived)) %>% 
+  select(-Country, -HBDateEnacted, -HBDateArchived)
+
+#### Only interested in OPEN A&E Sites
+
+AE_Sites <- AE_Sites %>% 
+  filter(Status == "Open") %>% 
+  select(HB, TreatmentLocationName, TreatmentLocationCode, CurrentDepartmentType)
+  
