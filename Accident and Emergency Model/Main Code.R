@@ -49,5 +49,24 @@ Healthboard_Lookup <- Healthboard_Lookup %>%
 
 AE_Sites <- AE_Sites %>% 
   filter(Status == "Open") %>% 
-  select(HB, TreatmentLocationName, TreatmentLocationCode, CurrentDepartmentType)
-  
+  select(HB, TreatmentLocationName, TreatmentLocationCode, CurrentDepartmentType) %>% 
+  left_join(Healthboard_Lookup, by = "HB")
+
+
+#### Understanding Demographic Data based on ratios
+
+Monthly_AE_Demographics <- Monthly_AE_Demographics %>% 
+  select(-SexQF, -AgeQF, -DeprivationQF)
+
+Monthly_AE_Demographics_Age <- Monthly_AE_Demographics %>% 
+  group_by(Month, HBT, DepartmentType, Age) %>% 
+  summarise(
+    NumberOfAttendances = sum(NumberOfAttendances, na.rm = TRUE),
+    .groups = "drop"
+  ) %>% 
+  group_by(Month, HBT, DepartmentType) %>% 
+  mutate(
+    Total_Monthly_Attendances = sum(NumberOfAttendances, na.rm = TRUE),
+    Age_Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
+  ) %>% 
+  ungroup()
