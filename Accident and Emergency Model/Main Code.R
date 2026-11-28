@@ -67,6 +67,40 @@ Monthly_AE_Demographics_Age <- Monthly_AE_Demographics %>%
   group_by(Month, HBT, DepartmentType) %>% 
   mutate(
     Total_Monthly_Attendances = sum(NumberOfAttendances, na.rm = TRUE),
-    Age_Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
+    Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
   ) %>% 
-  ungroup()
+  ungroup() %>% 
+  mutate(Type = "Age")
+
+Monthly_AE_Demographics_Sex <- Monthly_AE_Demographics %>% 
+  group_by(Month, HBT, DepartmentType, Sex) %>% 
+  summarise(
+    NumberOfAttendances = sum(NumberOfAttendances, na.rm = TRUE),
+    .groups = "drop"
+  ) %>% 
+  group_by(Month, HBT, DepartmentType) %>% 
+  mutate(
+    Total_Monthly_Attendances = sum(NumberOfAttendances, na.rm = TRUE),
+    Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
+  ) %>% 
+  ungroup() %>% 
+  mutate(Type = "Sex")
+
+
+Monthly_AE_Demographics_Deprivation <- Monthly_AE_Demographics %>% 
+  group_by(Month, HBT, DepartmentType, Deprivation) %>% 
+  summarise(
+    NumberOfAttendances = sum(NumberOfAttendances, na.rm = TRUE),
+    .groups = "drop"
+  ) %>% 
+  group_by(Month, HBT, DepartmentType) %>% 
+  mutate(
+    Total_Monthly_Attendances = sum(NumberOfAttendances, na.rm = TRUE),
+    Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
+  ) %>% 
+  ungroup() %>% 
+  mutate(Type = "Deprivation")
+
+Demographic_Percentages_HB <- bind_rows(Monthly_AE_Demographics_Age, Monthly_AE_Demographics_Sex, Monthly_AE_Demographics_Deprivation)
+
+rm(Monthly_AE_Demographics_Age, Monthly_AE_Demographics_Sex, Monthly_AE_Demographics_Deprivation)
