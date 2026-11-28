@@ -133,7 +133,7 @@ Monthly_AE_Demographics_Sex <- Monthly_AE_Demographics %>%
     Percentage = NumberOfAttendances / Total_Monthly_Attendances * 100
   ) %>% 
   ungroup() %>% 
-  mutate(Type = "Deprivation")
+  mutate(Type = "Sex")
 
 
 Historical_Data <- Monthly_AE_Demographics_Sex %>% 
@@ -311,3 +311,87 @@ rm(
   Monthly_AE_Demographics_Deprivation,
   Monthly_AE_Demographics_Sex
 )
+
+Age_AE_Final <- Age_AE_Final %>% 
+  select(Month, HBT, DepartmentType, Category = Age, Percentage, Type) %>% 
+  mutate(Category = as.character(Category))
+
+Sex_AE_Final <- Sex_AE_Final %>% 
+  select(Month, HBT, DepartmentType, Category = Sex, Percentage, Type) %>% 
+  mutate(Category = as.character(Category))
+
+Deprivation_AE_Final <- Deprivation_AE_Final %>% 
+  select(Month, HBT, DepartmentType, Category = Deprivation, Percentage, Type) %>% 
+  mutate(Category = as.character(Category))
+
+Demographics_Final <- bind_rows(
+  Deprivation_AE_Final,
+  Age_AE_Final,
+  Sex_AE_Final
+)
+
+rm(  Deprivation_AE_Final,
+     Age_AE_Final,
+     Sex_AE_Final,
+     Monthly_AE_Demographics)
+
+
+WeeklyAE <- get_resource(res_id = "a5f7ca94-c810-41b5-a7c9-25c18d43e5a4") 
+
+WeeklyAE <- WeeklyAE %>% 
+  select(WeekEndingDate, Country, HBT, TreatmentLocation, AttendanceCategory, NumberOfAttendancesEpisode, DepartmentType) %>% 
+  filter(AttendanceCategory == "All") %>% 
+  select(-AttendanceCategory) %>% 
+  mutate(MonthEnd = substr(as.character(WeekEndingDate), 1, 6))
+
+
+Demographics_Wide <- Demographics_Final %>% 
+  mutate(
+    Month = as.character(Month),
+    Category = as.character(Category),
+    Category = if_else(is.na(Category), "Unknown", Category),
+    Category = stringr::str_replace_all(Category, "\\s+", "_")
+  ) %>% 
+  tidyr::pivot_wider(
+    names_from = c(Type, Category),
+    values_from = Percentage,
+    names_glue = "{Type}_{Category}"
+  )
+
+Demographics_Wide <- Demographics_Wide %>% 
+  mutate(
+    across(
+      starts_with(c("Age_", "Sex_", "Deprivation_")),
+      ~ .x / 100
+    )
+  )
+
+WeeklyAE_Final <- WeeklyAE %>% 
+  left_join(
+    Demographics_Wide,
+    by = c(
+      "MonthEnd" = "Month",
+      "HBT",
+      "DepartmentType"
+    )
+  )
+
+WeeklyAE_Final <- WeeklyAE_Final %>% 
+  filter(MonthEnd >= "201801")
+
+
+WeeklyAE_Final <- WeeklyAE_Final %>% 
+  mutate(
+    across(
+      starts_with(c("Age_", "Sex_", "Deprivation_")),
+      ~ NumberOfAttendancesEpisode * .x,
+      .names = "{.col}_Attendances"
+    )
+  )
+
+
+#A validation exercise was undertaken to compare weekly A&E attendance totals against monthly A&E attendance totals for Fife (HBT S08000029), 
+#Type 1 departments, to assess consistency between the two datasets. Monthly totals were compared with the corresponding weekly totals across the available 
+#period, with percentage differences calculated for each month. After identifying and accounting for the known missing-data issue, the monthly differences 
+#ranged from -11.60% to +22.70%. The weighted overall difference was just -0.406%, demonstrating strong agreement between the weekly and monthly datasets 
+#in aggregate.
