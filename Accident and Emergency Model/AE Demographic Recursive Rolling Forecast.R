@@ -389,6 +389,17 @@ WeeklyAE_Final <- WeeklyAE_Final %>%
     )
   )
 
+WeeklyAE_Final <- WeeklyAE_Final %>%
+  select(
+    WeekEndingDate,
+    Country,
+    HBT,
+    TreatmentLocation,
+    NumberOfAttendancesEpisode,
+    DepartmentType,
+    MonthEnd,
+    contains("Attendances")
+  )
 
 #A validation exercise was undertaken to compare weekly A&E attendance totals against monthly A&E attendance totals for Fife (HBT S08000029), 
 #Type 1 departments, to assess consistency between the two datasets. Monthly totals were compared with the corresponding weekly totals across the available 

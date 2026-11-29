@@ -32,7 +32,9 @@ library(tidyverse)
 ###################### Demographic Recursive Modelling for Demographic Percentages for Health Boards
 source("~/My Resps/test/Scottish-Health-System-Model-/Accident and Emergency Model/AE Demographic Recursive Rolling Forecast.R")
 
-Monthly_AE_Referral <- get_resource(res_id = "235407ca-1676-472e-9e4d-6e7230934a95")
-Monthly_AE_Discharge <- get_resource(res_id = "c4622324-f59c-4011-a67b-83b59c59ca94")
-Monthly_AE_When <- get_resource(res_id = "022c3b27-6a58-48dc-8038-8f1f93bb0e78")
-WeeklyAE <- get_resource(res_id = "a5f7ca94-c810-41b5-a7c9-25c18d43e5a4") 
+
+
+
+#Monthly_AE_Referral <- get_resource(res_id = "235407ca-1676-472e-9e4d-6e7230934a95")
+#Monthly_AE_Discharge <- get_resource(res_id = "c4622324-f59c-4011-a67b-83b59c59ca94")
+#Monthly_AE_When <- get_resource(res_id = "022c3b27-6a58-48dc-8038-8f1f93bb0e78")
