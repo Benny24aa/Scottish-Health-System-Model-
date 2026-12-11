@@ -32,7 +32,7 @@ library(tidyverse)
 ###################### Demographic Recursive Modelling for Demographic Percentages for Health Boards
 source("~/My Resps/test/Scottish-Health-System-Model-/Accident and Emergency Model/AE Demographic Setup/AE Demographic Recursive Rolling Forecast.R")
 source("~/My Resps/test/Scottish-Health-System-Model-/Accident and Emergency Model/AE Referral Setup/AE Referral Recursive Rolling Forecast.R")
-source("~/My Resps/test/Scottish-Health-System-Model-/Accident and Emergency Model/AE XGBoost.R")
+source("~/My Resps/test/Scottish-Health-System-Model-/Accident and Emergency Model/AE XGBoost Data Prep.R")
 
 
 
