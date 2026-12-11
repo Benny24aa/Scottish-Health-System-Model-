@@ -1,3 +1,8 @@
+
+WeeklyAE_Final <- Demographic %>% 
+  left_join(Referrals, by = c("WeekEndingDate", "Country", "HBT", "TreatmentLocation", "NumberOfAttendancesEpisode", "DepartmentType", "MonthEnd"))
+
+
 # Identify all attendance targets
 Target_Columns <- c(
   "NumberOfAttendancesEpisode",

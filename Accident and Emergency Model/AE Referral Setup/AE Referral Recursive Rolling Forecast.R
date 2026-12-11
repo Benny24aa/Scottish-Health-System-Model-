@@ -148,3 +148,7 @@ WeeklyAE_Final <- WeeklyAE_Final %>%
     MonthEnd,
     contains("Attendances")
   )
+
+Referrals <- WeeklyAE_Final
+
+rm(list = setdiff(ls(), c("Demographic", "Referrals")))
